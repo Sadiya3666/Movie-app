@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken';
+import bcrypt from 'bcryptjs';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret_key';
 
@@ -15,11 +16,9 @@ export function verifyToken(token: string) {
 }
 
 export function hashPassword(password: string): Promise<string> {
-  const bcrypt = require('bcryptjs');
   return bcrypt.hash(password, 10);
 }
 
 export function comparePassword(password: string, hash: string): Promise<boolean> {
-  const bcrypt = require('bcryptjs');
   return bcrypt.compare(password, hash);
 }

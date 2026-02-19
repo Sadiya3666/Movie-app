@@ -1,8 +1,17 @@
 import { Pool } from 'pg';
 
+if (!process.env.DATABASE_URL) {
+  console.warn('⚠️ DATABASE_URL is not defined in environment variables!');
+}
+
+if (process.env.DATABASE_URL?.includes('.i.aivencloud.com')) {
+  console.error('❌ ERROR: You are using an INTERNAL Aiven hostname which will not work from Vercel. Please use the EXTERNAL Service URI.');
+}
+
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false }
+  ssl: process.env.DATABASE_URL?.includes('aivencloud.com') ? { rejectUnauthorized: false } : false,
+  connectionTimeoutMillis: 10000, // 10 seconds timeout for Vercel
 });
 
 export async function query(text: string, params?: any[]) {

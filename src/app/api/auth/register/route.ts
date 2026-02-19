@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
     const { password_hash: _, ...userResponse } = newUser;
 
     return NextResponse.json(
-      { 
+      {
         message: 'User registered successfully',
         user: userResponse
       },
@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     console.error('Registration error:', error);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: error instanceof Error ? error.message : 'Internal server error' },
       { status: 500 }
     );
   }
