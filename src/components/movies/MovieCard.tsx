@@ -53,10 +53,10 @@ export default function MovieCard({ movie, onClick }: MovieCardProps) {
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center space-x-1">
                 <span className="text-yellow-400 text-sm">⭐</span>
-                <span className="text-white text-sm">{movie.vote_average.toFixed(1)}</span>
+                <span className="text-white text-sm">{movie.vote_average ? movie.vote_average.toFixed(1) : 'N/A'}</span>
               </div>
               <span className="text-white/60 text-xs">
-                {new Date(movie.release_date).getFullYear()}
+                {movie.release_date ? new Date(movie.release_date).getFullYear() : 'N/A'}
               </span>
             </div>
             
